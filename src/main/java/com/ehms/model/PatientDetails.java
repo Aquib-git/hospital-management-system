@@ -1,18 +1,20 @@
 package com.ehms.model;
 
 import javax.persistence.Entity;
+import javax.persistence.Id;
 import javax.persistence.Table;
 
 import lombok.Data;
 
 
-	/** Patient record (table {@code PATIENT_DETAILS}). Work in progress: no {@code @Id} defined yet. */
+	/** Patient record (table {@code PATIENT_DETAILS}). Primary key {@code P_id}. */
 	@Entity
 	@Data
 	@Table(name="PATIENT_DETAILS")
 	public class PatientDetails {
 		
 		
+		@Id
 		private int P_id;
 		
 		private String P_Name;

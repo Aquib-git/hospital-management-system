@@ -3,7 +3,7 @@
 An early-stage hospital management web application built with Spring Boot, Spring Data JPA, Thymeleaf and Oracle Database.
 It currently contains the domain models (users, doctors, patients, hospitals), a user service layer and Thymeleaf page templates (login and an admin-style dashboard).
 
-> **Status: work in progress.** The project compiles, but it does not start cleanly yet (see [Known issues](#known-issues)).
+> **Status: work in progress.** The app starts and all pages render, but several features are not built yet (see [Known issues](#known-issues)).
 > Several controllers (appointments, medicine department, reports) are empty placeholders.
 
 ## Features (current state)
@@ -84,23 +84,27 @@ src/main/resources
 ./mvnw spring-boot:run        # Windows: .\mvnw.cmd spring-boot:run
 ```
 
-Once the known issues are fixed, the app starts on port **9292**: http://localhost:9292/home
+The app starts on port **9292**: http://localhost:9292/
+
+On first start Hibernate creates the tables `USER_TABLE`, `DOCTOR_DETAILS`, `PATIENT_DETAILS` and
+`HOSPITAL_DETAILS` in the `EHMS1` schema (`ddl-auto=update`, so existing data is kept between restarts).
 
 ## Endpoints
 
-| Method | Path        | Controller              | Description                                    |
-|--------|-------------|-------------------------|------------------------------------------------|
-| GET    | `/home`     | UserController / MainDashboardController | Home page (mapped twice, see below) |
-| GET    | `/login`    | UserController          | Binds the submitted user, returns the dashboard |
-| POST   | `/Register` | UserController          | Registration submission                        |
+| Method | Path              | Controller              | Description                                     |
+|--------|-------------------|-------------------------|-------------------------------------------------|
+| GET    | `/`, `/home`      | UserController          | Home page (`index`)                             |
+| GET    | `/login`          | UserController          | Login form (`Login`)                            |
+| POST   | `/login`          | UserController          | Binds the submitted user, shows the dashboard   |
+| GET    | `/dashboard`      | MainDashboardController | Main dashboard (`maindashboard`)                |
+| POST   | `/Register`       | UserController          | Registration submission (`signup`)              |
 
 ## Known issues
 
-- `/home` is mapped in both `UserController` and `MainDashboardController` (ambiguous mapping at startup).
-- Controllers use `@RestController`, so they return the view name as plain text instead of rendering Thymeleaf templates (`@Controller` is needed).
-- `DoctorDetails`, `PatientDetails` and `HospitalDetails` have no `@Id` field, and `HospitalDetails` is mapped to the `PATIENT_DETAILS` table.
-- `spring.jpa.hibernate.ddl-auto=create` drops and recreates tables on every start.
-- `signup.html` is empty; user passwords are stored in plain text.
+- Login does not check credentials yet: any submitted user is taken to the dashboard.
+- The dashboard is a static layout; its charts and tables have no data behind them yet.
+- `signup.html` is empty, so `POST /Register` returns a blank page.
+- User passwords are stored in plain text.
 
 ## Notes
 

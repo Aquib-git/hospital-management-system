@@ -1,21 +1,22 @@
 package com.ehms.model;
 
 import javax.persistence.Entity;
+import javax.persistence.Id;
 import javax.persistence.Table;
 
 import lombok.Data;
 
 
 	/**
-	 * Hospital/branch record. Work in progress: no {@code @Id} defined yet and the
-	 * table name currently points to {@code PATIENT_DETAILS}.
+	 * Hospital/branch record (table {@code HOSPITAL_DETAILS}), primary key {@code H_id}.
 	 */
 	@Entity
 	@Data
-	@Table(name="PATIENT_DETAILS")
+	@Table(name="HOSPITAL_DETAILS")
 	public class HospitalDetails {
 		
 		
+		@Id
 		private int H_id;
 		
 		private String H_Name;

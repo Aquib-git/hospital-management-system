@@ -1,17 +1,19 @@
 # Express Hospital Management System (EHMS)
 
 An early-stage hospital management web application built with Spring Boot, Spring Data JPA, Thymeleaf and Oracle Database.
-It currently contains the domain models (users, doctors, patients, hospitals), a user service layer and Thymeleaf page templates (login and an admin-style dashboard).
+It currently has user signup and login, the domain models (users, doctors, patients, hospitals) and an admin-style dashboard page.
 
-> **Status: work in progress.** The app starts and all pages render, but several features are not built yet (see [Known issues](#known-issues)).
+> **Status: work in progress.** Signup, login and logout work; the hospital modules are not built yet (see [Known issues](#known-issues)).
 > Several controllers (appointments, medicine department, reports) are empty placeholders.
 
 ## Features (current state)
 
+- **Signup** (`/register`): name, email, password and confirmation, with server-side validation
+  (required fields, email format, minimum 6 characters, matching passwords, unique email)
+- **Login** (`/login`): checks email and password; on success the user is kept in the HTTP session
+- **Logout** (`/logout`) and a login-protected dashboard (`/dashboard` redirects to `/login` without a session)
+- Passwords are hashed with **BCrypt** (`spring-security-crypto`); emails are stored lower-cased, so login is case-insensitive
 - JPA entity models: `User`, `DoctorDetails`, `PatientDetails`, `HospitalDetails`
-- `UserService` with basic CRUD (find all, find by id, save, delete) over a Spring Data repository
-- Thymeleaf templates: home (`index`), `Login`, `maindashboard` (dashboard layout) and a shared `base` layout
-- Controller mappings for home, login and registration pages
 - Placeholder controllers for appointments, medicine department and reports
 
 ## Tech Stack
@@ -20,6 +22,7 @@ It currently contains the domain models (users, doctors, patients, hospitals), a
 |------------------|--------------------------------------------------|
 | Java             | 17                                               |
 | Spring Boot      | 2.7.12 (Web, Data JPA, Thymeleaf)                |
+| Password hashing | Spring Security Crypto (BCrypt)                  |
 | Database         | Oracle Database (`ojdbc8`), dialect `Oracle11gDialect` |
 | Boilerplate      | Lombok                                           |
 | Build            | Maven (wrapper included)                         |
@@ -29,7 +32,8 @@ It currently contains the domain models (users, doctors, patients, hospitals), a
 ```
 src/main/java/com/ehms
 ├── ExpHospitalManagementSystemApplication.java   # Spring Boot entry point
-├── controller/     # UserController, MainDashboardController + placeholder controllers
+├── config/         # PasswordConfig (BCrypt PasswordEncoder bean)
+├── controller/     # UserController (home, login, signup, logout), MainDashboardController + placeholders
 ├── model/          # User, DoctorDetails, PatientDetails, HospitalDetails, UserAdmin
 ├── repositories/   # UserRepository (Spring Data JPA)
 └── service/        # UserService
@@ -94,18 +98,20 @@ On first start Hibernate creates the tables `USER_TABLE`, `DOCTOR_DETAILS`, `PAT
 | Method | Path              | Controller              | Description                                     |
 |--------|-------------------|-------------------------|-------------------------------------------------|
 | GET    | `/`, `/home`      | UserController          | Home page (`index`)                             |
-| GET    | `/login`          | UserController          | Login form (`Login`)                            |
-| POST   | `/login`          | UserController          | Binds the submitted user, shows the dashboard   |
-| GET    | `/dashboard`      | MainDashboardController | Main dashboard (`maindashboard`)                |
-| POST   | `/Register`       | UserController          | Registration submission (`signup`)              |
+| GET    | `/login`          | UserController          | Login form (`Login`); redirects to the dashboard if already logged in |
+| POST   | `/login`          | UserController          | Checks `email` + `password`; on success redirects to `/dashboard`, otherwise shows an error |
+| GET    | `/register`       | UserController          | Signup form (`signup`)                          |
+| POST   | `/register`       | UserController          | Validates and creates the account, then redirects to `/login?registered` |
+| GET    | `/logout`         | UserController          | Ends the session, redirects to `/login?logout`  |
+| GET    | `/dashboard`      | MainDashboardController | Main dashboard (`maindashboard`), login required |
 
 ## Known issues
 
-- Login does not check credentials yet: any submitted user is taken to the dashboard.
 - The dashboard is a static layout; its charts and tables have no data behind them yet.
-- `signup.html` is empty, so `POST /Register` returns a blank page.
-- User passwords are stored in plain text.
+- Only `/dashboard` checks the session; there are no roles (admin/doctor/patient) yet.
+- There is no "forgot password" flow and no CSRF protection on the forms.
 
 ## Notes
 
 - Database credentials are read from environment variables; never commit real values.
+- New user ids come from the `HIBERNATE_SEQUENCE` sequence, which Hibernate creates on first start. Rows already in `USER_TABLE` with plain-text passwords cannot log in; register those users again.

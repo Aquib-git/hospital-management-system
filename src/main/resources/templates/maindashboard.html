@@ -11,6 +11,12 @@
 
 <div layout:fragment="content">
 
+ <!-- Logged-in user and logout link -->
+    <div class="container-fluid text-right pt-2">
+      <span>Welcome, <b th:text="${userName}">User</b></span>
+      | <a th:href="@{/logout}">Logout</a>
+    </div>
+
 
  <!-- Content Header (Page header) -->
     <div class="content-header">

@@ -11,8 +11,8 @@ import com.ehms.model.User;
 /**
  * User-facing pages: home, login and registration.
  * <p>
- * NOTE: work in progress - see README "Known issues" (duplicate method signature,
- * duplicate {@code /home} mapping, {@code @RestController} instead of {@code @Controller}).
+ * NOTE: work in progress - see README "Known issues" (duplicate
+ * {@code /home} mapping, {@code @RestController} instead of {@code @Controller}).
  */
 @RestController
 public class UserController {
@@ -45,7 +45,7 @@ public class UserController {
 	
 	// POST /Register - registration form submission
 	@PostMapping("/Register")
-	public String doLogin(@ModelAttribute User user , Model  model) {
+	public String doRegister(@ModelAttribute User user , Model  model) {
 		
 		System.out.println("Welcom to your Dash Board");
 		

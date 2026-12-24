@@ -3,7 +3,7 @@
 An early-stage hospital management web application built with Spring Boot, Spring Data JPA, Thymeleaf and Oracle Database.
 It currently contains the domain models (users, doctors, patients, hospitals), a user service layer and Thymeleaf page templates (login and an admin-style dashboard).
 
-> **Status: work in progress.** The project does not compile in its current state (see [Known issues](#known-issues)).
+> **Status: work in progress.** The project compiles, but it does not start cleanly yet (see [Known issues](#known-issues)).
 > Several controllers (appointments, medicine department, reports) are empty placeholders.
 
 ## Features (current state)
@@ -96,7 +96,6 @@ Once the known issues are fixed, the app starts on port **9292**: http://localho
 
 ## Known issues
 
-- `UserController` declares two methods `doLogin(User, Model)` with the same signature, which is a **compilation error**.
 - `/home` is mapped in both `UserController` and `MainDashboardController` (ambiguous mapping at startup).
 - Controllers use `@RestController`, so they return the view name as plain text instead of rendering Thymeleaf templates (`@Controller` is needed).
 - `DoctorDetails`, `PatientDetails` and `HospitalDetails` have no `@Id` field, and `HospitalDetails` is mapped to the `PATIENT_DETAILS` table.

@@ -1,0 +1,41 @@
+# ---- Build output ----
+target/
+bin/
+build/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Keep the Maven wrapper tracked
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+# ---- Eclipse / STS ----
+.settings/
+.classpath
+.project
+.factorypath
+.metadata/
+.apt_generated
+.springBeans
+.sts4-cache
+
+# ---- IntelliJ IDEA ----
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# ---- VS Code ----
+.vscode/
+
+# ---- Logs & JVM crash files ----
+*.log
+hs_err_pid*
+replay_pid*
+
+# ---- Node (if a frontend is added later) ----
+node_modules/
+
+# ---- Misc ----
+HELP.md
+.env
